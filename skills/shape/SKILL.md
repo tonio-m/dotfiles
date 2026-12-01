@@ -9,5 +9,5 @@ argument-hint: "<the feature or change>"
 2. **Grill.** Call the Skill tool twice, for `mattpocock-skills:grilling` and `mattpocock-skills:domain-modeling`. Run the grilling session using the domain modeling skill. Done when the grilling is.
 3. **Size.** Recommend a size and the commands for the user to type, then end the turn:
    - Tiny, one ticket: run `/to-spec` and nothing more.
-   - Big, several tickets: run `/to-spec`, then `/to-tickets`.
+   - Big, more than one ticket: say how many you expect, like "probably two tickets". Run `/to-spec`, then `/to-tickets`.
 4. **Commit.** Once the user has run the commands for that size, commit `.scratch/<feature>/`, plus any `GLOSSARY.md` and `docs/adr/` edits from the grilling, as `chore: add <feature> spec and tickets`. Running `/shape` is the user's go-ahead for this commit, over any stage-only rule in the repo.
