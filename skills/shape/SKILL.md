@@ -10,4 +10,4 @@ argument-hint: "<the feature or change>"
 3. **Size.** Recommend a size and the commands for the user to type, then end the turn:
    - Tiny, one ticket: run `/to-spec` and nothing more.
    - Big, more than one ticket: say how many you expect, like "probably two tickets". Run `/to-spec`, then `/to-tickets`.
-4. **Commit.** Once the user has run the commands for that size, commit `.scratch/<feature>/`, plus any `GLOSSARY.md` and `docs/adr/` edits from the grilling, as `chore: add <feature> spec and tickets`. Running `/shape` is the user's go-ahead for this commit, over any stage-only rule in the repo.
+4. **Commit.** Once the user has run the commands for that size, commit `.scratch/<feature>/spec.md` and `.scratch/<feature>/issues/` as `chore: add <feature> spec and tickets`. Commit nothing else: no code, helper scripts, prototypes, `GLOSSARY.md` or ADR edits. Leave those uncommitted and tell the user which files they are. Running `/shape` is the user's go-ahead for this commit only, over any stage-only rule in the repo.
