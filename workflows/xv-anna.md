@@ -13,10 +13,11 @@ The repo facts that `/shape`, `/kickoff`, `/dispatch` and `/land` read. The loop
 Run from Git Bash at the repo root (or worktree root). The app tests run in Docker, because the harness is POSIX-only:
 
 ```sh
-MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/app" -v xv-anna-uv:/root/.cache/uv -w /app ghcr.io/astral-sh/uv:python3.12-bookworm-slim \
-  sh -c 'grep -v xylem_connectors docker/spec_bot/requirements.txt > /tmp/req.txt && uv run -q --no-project --with-requirements /tmp/req.txt --with pytest --with pytest-asyncio --with mypy python -m pytest -q -p no:cacheprovider'
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/app:ro" -v xv-anna-uv:/root/.cache/uv ghcr.io/astral-sh/uv:python3.12-bookworm-slim \
+  sh -c 'mkdir /w && tar -C /app --exclude=./.git --exclude=./.claude --exclude=./.venv -cf - . | tar -C /w -xf - && cd /w && grep -v xylem_connectors docker/spec_bot/requirements.txt > /tmp/req.txt && uv run -q --no-project --with-requirements /tmp/req.txt --with pytest --with pytest-asyncio --with mypy python -m pytest -q -p no:cacheprovider'
 ```
 
+- It copies the repo into the container first: reading it from the Windows disk made the spec_bot tests take 175 s instead of 45 s.
 - A clean run is all green. The `grep -v` only matters on branches from before agent-lineup, where the app still needed `xylem_connectors` (from the private Nexus) and the VAC tests skipped without it. Since then only the sandbox image installs it, and its build needs `NEXUS_PYPI_USER`/`NEXUS_PYPI_TOKEN`.
 - `app.py` has one old mypy error (`set_chat_profiles`).
 - The sandbox runner tests skip in that container. Run them in `anna-sandbox-runner:latest` with the Docker socket mounted; the command is in `packages/sandbox_runner/README.md`. They start real sandbox containers on the host's Docker.
