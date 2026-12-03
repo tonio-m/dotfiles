@@ -12,6 +12,7 @@
 /skills/*
 !/skills/bro/
 !/skills/terse/
+!/skills/test-changes/
 !/skills/dispatch/
 !/skills/inbox-footnotes/
 !/skills/kickoff/
