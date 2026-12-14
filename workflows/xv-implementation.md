@@ -12,6 +12,10 @@ The repo facts that `/shape`, `/kickoff`, `/dispatch` and `/land` read. The loop
 
 `.scratch/**` is gitignored here. Commit a feature's spec and tickets with `git add -f .scratch/<feature>/`.
 
+## Local app
+
+Bring it up with `/xv-implementation-try-it`. If the worktree has `$(git rev-parse --git-dir)/try-it.json`, bring it down with that skill's Down steps before landing.
+
 ## Tests
 
 Run from the repo (or worktree) root with the venv's Python. `pdm` and Git Bash can be blocked by the corporate access gate:
