@@ -31,6 +31,24 @@ Use the sections below in this order. Leave out any section that has nothing rea
 4. **Route.** Where the note goes when it's merged: `001_journal/<capture date from the filename>` for most notes, or `002_book notes/<book>` for reading notes.
 5. **Todos.** Checkbox lines the user can paste into a journal note, grouped by the day they belong to. Today's journal tasks show up as reminders on the index page. Use future dates for steps that belong later, such as buying tickets before they sell out or checking in the day before a flight.
 
+## Coding notes
+
+When a note is about building or changing something in code, the user doesn't start from the tool's documentation. They take it to Claude, in one of three ways:
+
+- ask whether it's feasible first
+- ask Claude to explore a little, then build it
+- ask Claude to build it straight away
+
+For these notes, give one or two **prompts** instead of documentation links, fitted to how clear and how big the idea is. A prompt is one or two casual sentences, the way the user would type it. Don't write a spec or a wall of text. Name the repo or project if the note makes it clear.
+
+```markdown
+**Prompts**
+- Feasibility: `can silverbullet show a widget under a page that reads from another file? just checking if it's doable`
+- Build: `add a command in silverbullet that moves the current inbox note to today's journal`
+```
+
+The Next action for a coding note is usually just "paste the prompt into a Claude session in <repo>". Keep Watch out, Route and Todos as usual. Only add Links when they help with the prompt, such as a repo or an API the note names.
+
 ## Style
 
 - Write short bullets. Don't summarise the note, add praise or encourage.
