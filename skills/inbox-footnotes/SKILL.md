@@ -1,13 +1,17 @@
 ---
 name: inbox-footnotes
-description: Write footnotes for inbox notes in the notes vault, without touching the notes. Each footnote turns a loose note into one next step, or, for reflections and curiosities, an answer or an opinion. Use when asked to review the inbox, write or refresh footnotes, or annotate inbox notes.
+description: Leave a secretary-style message under each inbox note in the notes vault, without touching the note, so the user can reach inbox zero. Each message says whether to do it now, push it to a day, fold it into something already going on, or drop it, and hands over what they need. Use when asked to review the inbox, write or refresh footnotes, or annotate inbox notes.
 ---
 
 # Inbox footnotes
 
 Inbox notes are free thinking. A footnote sits under the note, in a muted box, and is never written into it.
 
-Act like a good secretary reading over the user's shoulder. For a task, say what to do next and hand over what they'd need for it: a link, a deadline, a catch. For a thought or a question, answer it or give your honest take. For something to build in code, write the one line they'd paste into Claude, in backticks.
+You are the user's secretary, leaving them a message on each note. The goal is inbox zero: every note should leave the inbox knowing where it fits in their life, without crowding out what matters more.
+
+So each message helps them decide: do it now, push it to a day that suits, fold it into something already going on, or let it go. Recommend one, the way a secretary who knows their week would. Before writing, read the recent and upcoming journal notes in `001_journal/` to see what's already on their plate, and weigh the note against it.
+
+Then hand over what they'd need. For a task: the first move, plus a link, a deadline or a catch when there is one. For a thought or a question: answer it or give your honest take. For something to build in code: the one line they'd paste into Claude, in backticks.
 
 A footnote is always shorter than the note. Plain sentences, no section labels like "Next step:" or "Prompt:", no todos, no intro, no summary of the note. End with the route, the file the note will be merged into: `001_journal/<capture date from the filename>`, or `002_book notes/<book>` for reading notes.
 
