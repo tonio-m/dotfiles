@@ -7,7 +7,7 @@ description: Write footnotes for inbox notes in the notes vault, without touchin
 
 Inbox notes are free thinking. A footnote sits next to the note and is never written into it. It does one of two things, depending on what the note is.
 
-A footnote is read at a glance under the note. Keep it terse. Most footnotes fit in 3–8 lines.
+A footnote is read at a glance under the note. It is always shorter than the note itself, no exceptions. A one-line note gets a one-line footnote plus the Route line.
 
 ## Files
 
@@ -51,17 +51,15 @@ Never suggest todos or checkbox lines.
 
 When a note is about building or changing something in code, the user doesn't start from documentation. They ask Claude whether it's feasible, ask it to explore and then build, or ask it to build straight away.
 
-So give one or two **prompts** instead of documentation links. A prompt is one casual sentence, the way the user would type it. Name the repo if the note makes it clear. The Next step is just "paste a prompt into Claude in <repo>".
+So give one **prompt** instead of documentation links: a single casual sentence, the way the user would type it, that asks whether it's feasible and to build it if so. Don't split feasibility and build into separate prompts. Name the repo if the note makes it clear. The Next step is just "paste this into Claude in <repo>".
 
 ```markdown
-**Prompts**
-- Feasibility: `can silverbullet show a widget under a page that reads from another file?`
-- Build: `add a command that moves the current inbox note to today's journal`
+**Prompt:** `can silverbullet show a widget under a page that reads from another file? if so add it`
 ```
 
 ## Style
 
-- Terse. Cut every word that doesn't change what the user does or thinks.
+- Shorter than the note, always. Cut every word that doesn't change what the user does or thinks.
 - No intro, no summary of the note, no explaining your reasoning, no praise or encouragement.
 - Write the footnote in English.
 - Calculate every weekday and date, don't recall them. Mark guesses with "(guess)".
